@@ -14,20 +14,21 @@ class Chatsen2Badges extends Cubit<Map<String, List<twitch.Badge>>> {
       final response = await http.get(Uri.parse('https://api.chatsen.app/account/badges'));
       final responseJson = json.decode(utf8.decode(response.bodyBytes));
 
-      emit({
-        for (final emoteData in responseJson)
-          for (final user in emoteData['users'])
-            user: [
-              twitch.Badge(
-                title: emoteData['name'],
-                id: emoteData['id'],
-                description: emoteData['description'],
-                name: emoteData['name'],
-                tag: emoteData['name'],
-                mipmap: List<String>.from(emoteData['mipmap']),
-              ),
-            ],
-      });
+      final badges = <String, List<twitch.Badge>>{};
+      for (final badgeData in responseJson) {
+        final badge = twitch.Badge(
+          title: badgeData['name'],
+          id: badgeData['id'],
+          description: badgeData['description'],
+          name: badgeData['name'],
+          tag: badgeData['name'],
+          mipmap: List<String>.from(badgeData['mipmap']),
+        );
+        for (final user in badgeData['users']) {
+          badges.putIfAbsent('$user', () => []).add(badge);
+        }
+      }
+      emit(badges);
     } catch (e) {
       print(e);
     }
