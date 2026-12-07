@@ -189,7 +189,7 @@ jobs:
         with:
           packageName: com.chatsen.chatsen
           serviceAccountJson: ./signingkeys/pc-api-7512701657656671844-671-a7a04005a195.json
-          track: production
+          tracks: production
           releaseFiles: ./release/PlayStore.aab
           whatsNewDirectory: .
 
