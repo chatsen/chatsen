@@ -394,15 +394,21 @@ class ChatMessage extends StatelessWidget {
                         // Good god chatsen2 will need something better than this
                         for (var badge in [
                           ...message.badges,
-                          ...BlocProvider.of<BTTVBadges>(context).getBadgesForUser('${message.user?.id}'),
-                          ...BlocProvider.of<FFZBadges>(context).getBadgesForUser('${message.user?.login?.toLowerCase()}'),
-                          ...BlocProvider.of<FFZAPBadges>(context).getBadgesForUser('${message.user?.id}'),
-                          ...BlocProvider.of<ChatterinoBadges>(context).getBadgesForUser('${message.user?.id}'),
-                          ...BlocProvider.of<DankChatBadges>(context).getBadgesForUser('${message.user?.id}'),
-                          ...BlocProvider.of<ChattyBadges>(context).getBadgesForUser('${message.user?.login}'),
-                          ...BlocProvider.of<SevenTVBadges>(context).getBadgesForUser('${message.user?.id}'),
-                          ...BlocProvider.of<ChatsenBadges>(context).getBadgesForUser('${message.user?.id}'),
-                          ...BlocProvider.of<Chatsen2Badges>(context).getBadgesForUser('${message.user?.id}'),
+                          ...BlocProvider.of<BTTVBadges>(context, listen: true).getBadgesForUser('${message.user?.id}'),
+                          ...BlocProvider.of<FFZBadges>(context, listen: true).getBadgesForUser('${message.user?.login?.toLowerCase()}'),
+                          ...BlocProvider.of<FFZAPBadges>(context, listen: true).getBadgesForUser('${message.user?.id}'),
+                          ...BlocProvider.of<ChatterinoBadges>(context, listen: true).getBadgesForUser('${message.user?.id}'),
+                          ...BlocProvider.of<DankChatBadges>(context, listen: true).getBadgesForUser('${message.user?.id}'),
+                          ...BlocProvider.of<ChattyBadges>(context, listen: true).getBadgesForUser('${message.user?.login}'),
+                          ...BlocProvider.of<SevenTVBadges>(context, listen: true).getBadgesForUser('${message.user?.id}'),
+                          ...() {
+                            final kinko = BlocProvider.of<Chatsen2Badges>(context, listen: true).getBadgesForUser('${message.user?.id}');
+                            final kinkoIds = {for (final badge in kinko) badge.id};
+                            return [
+                              ...BlocProvider.of<ChatsenBadges>(context, listen: true).getBadgesForUser('${message.user?.id}').where((badge) => !kinkoIds.contains(badge.id)),
+                              ...kinko,
+                            ];
+                          }(),
                         ])
                           WidgetSpan(
                             child: WidgetTooltip(
