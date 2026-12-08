@@ -62,6 +62,7 @@ Future<void> appRunner() async {
   // Backup all data to SharedPreferences on launch
   try {
     final prefs = await SharedPreferences.getInstance();
+    final channelsBox = await Hive.openBox('Channels');
     await prefs.setString('chatsen1backup', buildExportJson(
       settingsBox: settingsBox,
       themeBox: themeBox,
@@ -69,6 +70,8 @@ Future<void> appRunner() async {
       commandsBox: commandsBox,
       customMentionsBox: customMentionsBox,
       blockedUsersBox: blockedUsersBox,
+      blockedTermsBox: blockedTermsBox,
+      channelsBox: channelsBox,
     ));
   } catch (_) {}
 

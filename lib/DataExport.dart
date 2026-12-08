@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:hive/hive.dart';
 
 import 'Accounts/AccountModel.dart';
+import 'BlockedTerms/BlockedTermsCubit.dart';
 import 'Commands/Command.dart';
 import 'Mentions/CustomMention.dart';
 
@@ -13,6 +14,8 @@ Map<String, dynamic> buildExportData({
   required Box commandsBox,
   required Box customMentionsBox,
   required Box blockedUsersBox,
+  required Box blockedTermsBox,
+  required Box channelsBox,
 }) {
   return {
     'settings': {
@@ -63,6 +66,11 @@ Map<String, dynamic> buildExportData({
         },
     ],
     'blockedUsers': List<String>.from(blockedUsersBox.values),
+    'blockedTerms': [
+      for (final value in blockedTermsBox.values)
+        if (BlockedTermsCubit.fromMap(value) case final term?) BlockedTermsCubit.toMap(term),
+    ],
+    'channels': List<String>.from(channelsBox.values),
   };
 }
 
@@ -73,6 +81,8 @@ String buildExportJson({
   required Box commandsBox,
   required Box customMentionsBox,
   required Box blockedUsersBox,
+  required Box blockedTermsBox,
+  required Box channelsBox,
 }) {
   return const JsonEncoder.withIndent('  ').convert(buildExportData(
     settingsBox: settingsBox,
@@ -81,5 +91,7 @@ String buildExportJson({
     commandsBox: commandsBox,
     customMentionsBox: customMentionsBox,
     blockedUsersBox: blockedUsersBox,
+    blockedTermsBox: blockedTermsBox,
+    channelsBox: channelsBox,
   ));
 }

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math';
 
 import '/Accounts/AccountsCubit.dart';
+import '/BlockedTerms/BlockedTermsCubit.dart';
 import '/BlockedUsers/BlockedUsersCubit.dart';
 import '/Commands/CommandsCubit.dart';
 import '/Components/UI/BlurModal.dart';
@@ -25,6 +26,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive/hive.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -426,6 +428,8 @@ class _SettingsPageState extends State<SettingsPage> {
                         commandsBox: BlocProvider.of<CommandsCubit>(context).commandsBox,
                         customMentionsBox: BlocProvider.of<CustomMentionsCubit>(context).commandsBox,
                         blockedUsersBox: BlocProvider.of<BlockedUsersCubit>(context).blockedUsersBox,
+                        blockedTermsBox: BlocProvider.of<BlockedTermsCubit>(context).blockedTermsBox,
+                        channelsBox: await Hive.openBox('Channels'),
                       );
                       await Clipboard.setData(ClipboardData(text: json));
 
